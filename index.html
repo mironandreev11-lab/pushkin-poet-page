@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр Пушкин — страница поэта</title>
+<meta name="description" content="Учебный проект: страница Александра Сергеевича Пушкина в стиле социальной сети — биография, фотографии, стихи от первого лица и переписка.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230077ff'/%3E%3Ctext x='32' y='46' font-family='Arial' font-size='38' font-weight='bold' fill='white' text-anchor='middle'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-friends" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-groups" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+<symbol id="i-photos" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 7h4"/><path d="M17 7h4"/><path d="M3 17h4"/><path d="M17 17h4"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m7.5 12.4 3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v1H7v-1l3-3z"/><path d="M12 13v8"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 1 4 1 2.5-1 4-1 2.5 1 4 1 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3M12 8v3M17 8v3"/><path d="M7 4h.01M12 4h.01M17 4h.01"/></symbol>
+<symbol id="i-city" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="i-heart-small" viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11a5 5 0 0 1 8-3.4A5 5 0 0 1 20 10c0 6.3-8 11-8 11z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 0 0 20a15 15 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.2-.8-2-2-2H4C2.8 3 2 3.8 2 5v6c0 1.2.8 2 2 2h1c0 2-1 3-2 3v3c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.2-.8-2-2-2h-4c-1.2 0-2 .8-2 2v6c0 1.2.8 2 2 2h1c0 2-1 3-2 3v3c0 1 0 1 1 1z"/></symbol>
+<!--SPRITE-->
+
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#top" aria-label="Страница поэта — на главную">П</a>
+    <label class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="globalSearch" type="search" placeholder="Поиск по странице" autocomplete="off" aria-label="Поиск по записям">
+      <button type="button" class="search-clear" id="searchClear" hidden aria-label="Очистить поиск">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </label>
+    <nav class="top-actions" aria-label="Профиль">
+      <button class="icon-btn has-dot" id="notifyBtn" title="Уведомления" aria-label="Уведомления">
+        <svg class="icon"><use href="#i-bell"/></svg>
+      </button>
+      <button class="icon-btn" id="topMessages" title="Сообщения" aria-label="Сообщения">
+        <svg class="icon"><use href="#i-mail"/></svg>
+        <span class="badge">2</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Тёмная тема" aria-label="Переключить тему">
+        <svg class="icon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="top-avatar-btn" id="topAvatar" title="Моя страница" aria-label="Моя страница">
+        <img class="top-avatar" src="assets/kiprensky.jpg" alt="Александр Пушкин">
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="demo-strip" role="note">
+  <div class="demo-strip-inner">
+    <span class="demo-pill">Учебный проект</span>
+    <span class="demo-text">Стилизация под социальную сеть. Это не настоящая страница ВКонтакте и не официальный проект VK.</span>
+    <a class="demo-link" href="credits.html">Источники и лицензии</a>
+  </div>
+</div>
+
+<div class="shell" id="top">
+  <aside class="sidebar">
+    <div class="side-card side-profile">
+      <img class="side-avatar" src="assets/kiprensky.jpg" alt="">
+      <div class="side-profile-text">
+        <div class="side-name">Александр Пушкин</div>
+        <div class="side-seen"><svg class="icon mini"><use href="#i-clock"/></svg> был в сети 2 века назад</div>
+      </div>
+    </div>
+    <nav class="side-card side-nav" aria-label="Разделы">
+      <a class="nav-item active" href="#top"><svg class="icon"><use href="#i-home"/></svg><span>Моя страница</span></a>
+      <a class="nav-item" href="#" data-toast="Новости с 1837 года не обновлялись. Всё стабильно."><svg class="icon"><use href="#i-news"/></svg><span>Новости</span></a>
+      <a class="nav-item" href="#" data-chat><svg class="icon"><use href="#i-msg"/></svg><span>Мессенджер</span><span class="nav-badge">2</span></a>
+      <a class="nav-item" href="#friends-card"><svg class="icon"><use href="#i-friends"/></svg><span>Друзья</span><span class="nav-count">8</span></a>
+      <a class="nav-item" href="#" data-toast="Сообщества: Лицей, «Современник» и все, кто читает стихи."><svg class="icon"><use href="#i-groups"/></svg><span>Сообщества</span></a>
+      <a class="nav-item" href="#photos-card"><svg class="icon"><use href="#i-photos"/></svg><span>Фотографии</span><span class="nav-count">9</span></a>
+      <a class="nav-item" href="#" data-toast="Включил бы «Зимний вечер», но плейлист остался в XIX веке."><svg class="icon"><use href="#i-music"/></svg><span>Музыка</span></a>
+      <a class="nav-item" href="#" data-toast="Клипов у меня нет. Есть поэмы — они длиннее."><svg class="icon"><use href="#i-video"/></svg><span>Клипы</span></a>
+      <a class="nav-item" href="#" data-toast="Закладки пусты. Всё важное я и так помню наизусть."><svg class="icon"><use href="#i-bookmark"/></svg><span>Закладки</span></a>
+    </nav>
+    <div class="side-card side-mood">
+      <div class="side-card-title">Настроение</div>
+      <p class="mood-text">Пишу. Ночь. Кофе остыл.</p>
+      <div class="mood-sign">— А. С.</div>
+    </div>
+  </aside>
+
+  <main class="main-col">
+<section class="card profile">
+      <div class="profile-cover">
+        <img src="assets/mikhailovskoye.jpg" alt="Усадьба Михайловское">
+        <div class="cover-label"><svg class="icon mini"><use href="#i-photos"/></svg> Михайловское, Псковская область</div>
+      </div>
+      <div class="profile-main">
+        <img class="avatar-xl" src="assets/kiprensky.jpg" alt="Портрет Александра Пушкина кисти Ореста Кипренского">
+        <div class="profile-text">
+          <h1 class="profile-name">Александр Пушкин <svg class="verified" role="img" aria-label="Подтверждённая страница"><use href="#i-verified"/></svg></h1>
+          <p class="profile-status">«И долго буду тем любезен я народу, что чувства добрые я лирой пробуждал…»</p>
+          <div class="profile-meta"><span>поэт, драматург, прозаик</span><span class="sep">·</span><span class="seen"><svg class="icon mini"><use href="#i-clock"/></svg> был в сети 2 века назад</span></div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-primary" id="messageBtn"><svg class="icon"><use href="#i-msg"/></svg> Написать сообщение</button>
+          <button class="btn btn-secondary" id="friendBtn"><svg class="icon"><use href="#i-friends"/></svg> Добавить в друзья</button>
+          <div class="menu-wrap">
+            <button class="btn btn-ghost btn-square" id="profileMore" aria-label="Действия со страницей" aria-expanded="false"><svg class="icon"><use href="#i-more"/></svg></button>
+            <div class="dropdown" id="profileMenu" hidden>
+              <button data-share><svg class="icon"><use href="#i-share"/></svg> Поделиться страницей</button>
+              <button data-copy><svg class="icon"><use href="#i-link"/></svg> Скопировать ссылку</button>
+              <button data-toast="Жалоба отправлена в Третье отделение. Шутка."><svg class="icon"><use href="#i-news"/></svg> Пожаловаться</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <button class="stat" data-toast="8 друзей. Все проверены лицейским братством."><b>8</b><span>друзей</span></button>
+        <button class="stat" data-toast="35,1 млн подписчиков. В основном — потомки."><b>35,1 млн</b><span>подписчиков</span></button>
+        <button class="stat" data-gallery="0"><b>9</b><span>фотографий</span></button>
+      </div>
+    </section>
+
+    <section class="card info-card" id="about">
+      <div class="card-head">
+        <h2>О себе</h2>
+        <span class="card-hint">1799–1837</span>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><svg class="icon"><use href="#i-city"/></svg><span class="k">Родной город:</span><span class="v">Москва, Немецкая слобода</span></div>
+        <div class="info-row"><svg class="icon"><use href="#i-cap"/></svg><span class="k">Образование:</span><span class="v">Императорский Царскосельский лицей</span></div>
+        <div class="info-row"><svg class="icon"><use href="#i-cake"/></svg><span class="k">Дата рождения:</span><span class="v">6 июня 1799 <span class="muted">(26 мая по ст. ст.)</span></span></div>
+        <div class="info-row"><svg class="icon"><use href="#i-heart-small"/></svg><span class="k">Семейное положение:</span><span class="v">женат на Наталье Гончаровой</span></div>
+        <div class="info-row"><svg class="icon"><use href="#i-quote"/></svg><span class="k">Любимая цитата:</span><span class="v">«Служенье муз не терпит суеты»</span></div>
+        <div class="info-row"><svg class="icon"><use href="#i-book"/></svg><span class="k">Род деятельности:</span><span class="v">поэт, драматург, прозаик</span></div>
+        <div class="info-extra" id="infoExtra" hidden>
+          <div class="info-row"><svg class="icon"><use href="#i-friends"/></svg><span class="k">Дети:</span><span class="v">Мария, Александр, Григорий, Наталья</span></div>
+          <div class="info-row"><svg class="icon"><use href="#i-globe"/></svg><span class="k">Языки:</span><span class="v">русский, французский, немецкий, английский, итальянский, латынь</span></div>
+          <div class="info-row"><svg class="icon"><use href="#i-book"/></svg><span class="k">Книги:</span><span class="v">«Евгений Онегин», «Борис Годунов», «Капитанская дочка», «Повести Белкина»</span></div>
+          <div class="info-row"><svg class="icon"><use href="#i-city"/></svg><span class="k">Место силы:</span><span class="v">Михайловское, Псковская область</span></div>
+          <div class="info-row"><svg class="icon"><use href="#i-clock"/></svg><span class="k">Любимое время года:</span><span class="v">осень</span></div>
+        </div>
+      </div>
+      <button class="link-more" id="infoMore">Показать подробную информацию</button>
+    </section>
+<section class="card wall" id="wall">
+      <div class="wall-head">
+        <div class="wall-title-row">
+          <h2>Записи</h2>
+          <span class="wall-count" id="wallCount">7</span>
+        </div>
+        <div class="wall-search-note" id="searchNote" hidden></div>
+        <div class="wall-tabs" role="tablist" aria-label="Фильтр записей">
+          <button class="wall-tab active" role="tab" aria-selected="true" data-tab="all">Все записи</button>
+          <button class="wall-tab" role="tab" aria-selected="false" data-tab="poem">Стихи</button>
+          <button class="wall-tab" role="tab" aria-selected="false" data-tab="photo">Фото</button>
+          <button class="wall-tab" role="tab" aria-selected="false" data-tab="life">О жизни</button>
+        </div>
+      </div>
+
+      <article class="post" data-type="life" data-post="facts">
+        <div class="post-pin"><svg class="icon mini"><use href="#i-pin"/></svg> Закреплённая запись</div>
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">сегодня в 9:12 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Меню записи: сохранить, скопировать, пожаловаться. Выберите мысленно." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text clamped">Коротко о себе — для тех, кто зашёл впервые.
+
+1. Родился 6 июня 1799 года в Москве, в Немецкой слободе. Прадед по матери — Абрам Ганнибал, «арап Петра Великого».
+2. В детстве говорил по-французски лучше, чем по-русски. Русский учил по няниным сказкам — и, кажется, выучил.
+3. В Царскосельском лицее был 26-м из 29 по успеваемости. Зато первым по эпиграммам — за них и получил первую ссылку.
+4. Первая публикация — в 15 лет, в «Вестнике Европы». Гонорара не было, зато было имя.
+5. Две ссылки: южная (1820–1824) и Михайловское (1824–1826). Это не отпуск, хотя стихи там писались лучше всего.
+6. «Евгения Онегина» писал 7 лет, 4 месяца и 17 дней. Считал сам, потому что больше считать было нечего.
+7. Болдинская осень 1830 года: три месяца — десятки законченных вещей. Что я ел, никто не помнит, а «Повести Белкина» помнят.
+8. Жена — Наталья Гончарова. Дети: Мария, Александр, Григорий, Наталья. Всех четверых люблю без эпиграмм.
+9. Люблю осень, кофе, карты и верховую езду. Не люблю светские сплетни, цензуру и когда трогают мои рукописи.
+10. 27 января (8 февраля) 1837 года стрелялся на Чёрной речке. 29 января (10 февраля) меня не стало. Всё остальное — в учебниках. Здесь — стихи.</div>
+          <button class="more-btn">Показать полностью</button>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="facts" data-count="48213" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">48K</span></button>
+          <button class="action comment-btn" aria-label="Комментировать"><svg class="icon"><use href="#i-comment"/></svg><span class="count" data-comment-count>4</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 2,1M</span>
+        </div>
+        <div class="comments">
+          <div class="comment-list">
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#6c5ce7">ВЖ</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Василий Жуковский</a> Наконец-то и ты в сети. Я уж думал, ты опять заперся в Болдине.</div>
+                <div class="comment-meta">сегодня в 9:20</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> Василий Андреевич, в Болдине связь отличная. С музой.</div>
+                <div class="comment-meta">сегодня в 9:24 · Автор</div>
+              </div>
+            </div>
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#3d7a4a">НГ</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Николай Гоголь</a> Александр Сергеевич, а «Ревизора» посмотрели?</div>
+                <div class="comment-meta">сегодня в 9:31</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> Посмотрел. Сюжет хорош — мне бы такой.</div>
+                <div class="comment-meta">сегодня в 9:33 · Автор</div>
+              </div>
+            </div>
+          </div>
+          <form class="comment-form">
+            <span class="avatar avatar-32 avatar-you">Вы</span>
+            <input type="text" placeholder="Написать комментарий…" aria-label="Написать комментарий">
+            <button class="send-comment" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </article>
+<article class="post" data-type="poem photo" data-post="winter">
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">вчера в 7:45 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Запись сохранена. В памяти — надёжнее." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text">Михайловское. Такое утро, что хочется разбудить весь дом — но я разбужу только вас.
+
+<div class="poem">Мороз и солнце; день чудесный!
+Ещё ты дремлешь, друг прелестный —
+Пора, красавица, проснись:
+Открой сомкнуты негой взоры
+Навстречу северной Авроры,
+Звездою севера явись!
+
+Вечор, ты помнишь, вьюга злилась,
+На мутном небе мгла носилась;
+Луна, как бледное пятно,
+Сквозь тучи мрачные желтела,
+И ты печальная сидела —
+А нынче… погляди в окно:
+
+Под голубыми небесами
+Великолепными коврами,
+Блестя на солнце, снег лежит;
+Прозрачный лес один чернеет,
+И ель сквозь иней зеленеет,
+И речка подо льдом блестит.
+
+Вся комната янтарным блеском
+Озарена. Весёлым треском
+Трещит затопленная печь.
+Приятно думать у лежанки.
+Но знаешь: не велеть ли в санки
+Кобылку бурую запречь?
+
+Скользя по утреннему снегу,
+Друг милый, предадимся бегу
+Нетерпеливого коня
+И навестим поля пустые,
+Леса, недавно столь густые,
+И берег, милый для меня.</div>
+
+1829</div>
+          <figure class="post-image">
+            <img class="js-photo" src="assets/mikhailovskoye.jpg" data-full="assets/mikhailovskoye.jpg" data-caption="Михайловское. Родовое имение, ссылка 1824–1826" alt="Усадьба Михайловское" loading="lazy">
+          </figure>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="winter" data-count="12048" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">12K</span></button>
+          <button class="action comment-btn" aria-label="Комментировать"><svg class="icon"><use href="#i-comment"/></svg><span class="count" data-comment-count>2</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 845K</span>
+        </div>
+        <div class="comments">
+          <div class="comment-list">
+            <div class="comment">
+              <img class="avatar avatar-32" src="assets/arina.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Арина Родионовна</a> Батюшка, печь топлена, пироги готовы. Шубу не забудь.</div>
+                <div class="comment-meta">вчера в 8:02</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> Спасибо, няня. Уже в санях.</div>
+                <div class="comment-meta">вчера в 8:07 · Автор</div>
+              </div>
+            </div>
+          </div>
+          <form class="comment-form">
+            <span class="avatar avatar-32 avatar-you">Вы</span>
+            <input type="text" placeholder="Написать комментарий…" aria-label="Написать комментарий">
+            <button class="send-comment" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </article>
+<article class="post" data-type="poem" data-post="loved">
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">вчера в 22:14 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Запись сохранена. В памяти — надёжнее." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text">1829 год. Нашёл в старых бумагах — и решил, что этому место здесь.
+
+<div class="poem">Я вас любил: любовь ещё, быть может,
+В душе моей угасла не совсем;
+Но пусть она вас больше не тревожит;
+Я не хочу печалить вас ничем.
+Я вас любил безмолвно, безнадежно,
+То робостью, то ревностью томим;
+Я вас любил так искренно, так нежно,
+Как дай вам Бог любимой быть другим.</div></div>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="loved" data-count="9876" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">9,9K</span></button>
+          <button class="action comment-btn" aria-label="Комментировать"><svg class="icon"><use href="#i-comment"/></svg><span class="count" data-comment-count>2</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 612K</span>
+        </div>
+        <div class="comments">
+          <div class="comment-list">
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#b0606f">АО</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Анна Оленина</a> Александр Сергеевич, это вы сейчас про кого?</div>
+                <div class="comment-meta">вчера в 22:31</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> Про всех сразу. Так безопаснее.</div>
+                <div class="comment-meta">вчера в 22:35 · Автор</div>
+              </div>
+            </div>
+          </div>
+          <form class="comment-form">
+            <span class="avatar avatar-32 avatar-you">Вы</span>
+            <input type="text" placeholder="Написать комментарий…" aria-label="Написать комментарий">
+            <button class="send-comment" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </article>
+<article class="post" data-type="poem photo life" data-post="lyceum">
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">19 октября 2025 в 11:00 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Запись сохранена. В памяти — надёжнее." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text">19 октября 1811 года открылся Императорский Царскосельский лицей. С тех пор этот день для меня важнее Нового года — и, кажется, навсегда.
+
+<div class="poem">Роняет лес багряный свой убор,
+Сребрит мороз увянувшее поле,
+Проглянет день как будто поневоле
+И скроется за край окружных гор.
+Пылай, камин, в моей пустынной келье;
+А ты, вино, осенней стужи друг,
+Пролей мне в грудь отрадное похмелье,
+Минутное забвенье горьких мук.
+
+Печален я: со мною друга нет,
+С кем долгую запил бы я разлуку,
+Кому бы мог пожать от сердца руку
+И пожелать весёлых много лет.
+Я пью один; вотще воображенье
+Вокруг меня товарищей зовет;
+Знакомое не слышно приближенье,
+И милого душа моя не ждёт.</div>
+
+Пью за вас, друзья. Где бы вы ни были.</div>
+          <figure class="post-image">
+            <img class="js-photo" src="assets/lyceum.jpg" data-full="assets/lyceum.jpg" data-caption="Императорский Царскосельский лицей. Здесь я учился в 1811–1817 годах" alt="Здание Царскосельского лицея" loading="lazy">
+          </figure>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="lyceum" data-count="7640" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">7,6K</span></button>
+          <button class="action comment-btn" aria-label="Комментировать"><svg class="icon"><use href="#i-comment"/></svg><span class="count" data-comment-count>3</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 388K</span>
+        </div>
+        <div class="comments">
+          <div class="comment-list">
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#c47a2c">АД</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Антон Дельвиг</a> За лицей, брат! Бокал поднят, даже если ты его не видишь.</div>
+                <div class="comment-meta">19 окт 2025 в 12:03</div>
+              </div>
+            </div>
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#3f6cc4">ИП</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Иван Пущин</a> Помню, как ты читал «Воспоминания в Царском Селе». Державин прослезился.</div>
+                <div class="comment-meta">19 окт 2025 в 12:20</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> А я помню, как у меня дрожали колени. Державин этого не заметил.</div>
+                <div class="comment-meta">19 окт 2025 в 12:26 · Автор</div>
+              </div>
+            </div>
+          </div>
+          <form class="comment-form">
+            <span class="avatar avatar-32 avatar-you">Вы</span>
+            <input type="text" placeholder="Написать комментарий…" aria-label="Написать комментарий">
+            <button class="send-comment" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </article>
+<article class="post" data-type="poem" data-post="kern">
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">3 дня назад в 23:40 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Запись сохранена. В памяти — надёжнее." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text">Анне Керн. Тригорское, 1825. Иногда достаточно одного взгляда, чтобы жизнь началась заново.
+
+<div class="poem">Я помню чудное мгновенье:
+Передо мной явилась ты,
+Как мимолётное виденье,
+Как гений чистой красоты.
+
+В томленьях грусти безнадежной,
+В тревогах шумной суеты,
+Звучал мне долго голос нежный
+И снились милые черты.
+
+Шли годы. Бурь порыв мятежный
+Рассеял прежние мечты,
+И я забыл твой голос нежный,
+Твои небесные черты.
+
+В глуши, во мраке заточенья
+Тянулись тихо дни мои
+Без божества, без вдохновенья,
+Без слёз, без жизни, без любви.
+
+Душе настало пробужденье:
+И вот опять явилась ты,
+Как мимолётное виденье,
+Как гений чистой красоты.
+
+И сердце бьётся в упоенье,
+И для него воскресли вновь
+И божество, и вдохновенье,
+И жизнь, и слёзы, и любовь.</div></div>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="kern" data-count="15420" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">15K</span></button>
+          <button class="action comment-btn" aria-label="Комментировать"><svg class="icon"><use href="#i-comment"/></svg><span class="count" data-comment-count>3</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 1,2M</span>
+        </div>
+        <div class="comments">
+          <div class="comment-list">
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#6c5ce7">ВЖ</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Василий Жуковский</a> Кто она?</div>
+                <div class="comment-meta">3 дня назад в 23:52</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> Не скажу. Вы её видели в Тригорском.</div>
+                <div class="comment-meta">3 дня назад в 23:55 · Автор</div>
+              </div>
+            </div>
+            <div class="comment">
+              <img class="avatar avatar-32" src="assets/goncharova.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Наталья Гончарова</a> Я всё видела.</div>
+                <div class="comment-meta">вчера в 0:03</div>
+              </div>
+            </div>
+          </div>
+          <form class="comment-form">
+            <span class="avatar avatar-32 avatar-you">Вы</span>
+            <input type="text" placeholder="Написать комментарий…" aria-label="Написать комментарий">
+            <button class="send-comment" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </article>
+<article class="post" data-type="poem photo" data-post="onegin">
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">2 февраля в 18:30 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Запись сохранена. В памяти — надёжнее." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text">Письмо Татьяны. Из романа «Евгений Онегин» (1823–1831). Лучшее письмо в русской литературе — и, по совпадению, моё.
+
+<div class="poem">Я к вам пишу — чего же боле?
+Что я могу ещё сказать?
+Теперь, я знаю, в вашей воле
+Меня презреньем наказать.
+Но вы, к моей несчастной доле
+Хоть каплю жалости храня,
+Вы не оставите меня.
+Сначала я молчать хотела;
+Поверьте: моего стыда
+Вы не узнали б никогда,
+Когда б надежду я имела
+Хоть редко, хоть в неделю раз
+В деревне нашей видеть вас,
+Чтоб только слышать ваши речи,
+Вам слово молвить, и потом
+Всё думать, думать об одном
+И день и ночь до новой встречи.
+Но, говорят, вы нелюдим;
+В глуши, в деревне всё вам скучно,
+А мы… ничем мы не блестим,
+Хоть вам и рады простодушно.</div></div>
+          <figure class="post-image post-image--book">
+            <img class="js-photo" src="assets/onegin.jpg" data-full="assets/onegin.jpg" data-caption="«Евгений Онегин». Первое издание, 1833" alt="Первое издание «Евгения Онегина»" loading="lazy">
+          </figure>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="onegin" data-count="11230" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">11K</span></button>
+          <button class="action comment-btn" aria-label="Комментировать"><svg class="icon"><use href="#i-comment"/></svg><span class="count" data-comment-count>3</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 977K</span>
+        </div>
+        <div class="comments">
+          <div class="comment-list">
+            <div class="comment">
+              <span class="avatar avatar-32" style="background:#2f8f8a">ПВ</span>
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Пётр Вяземский</a> Ты обещал роман в стихах. А это письмо.</div>
+                <div class="comment-meta">2 фев в 19:01</div>
+              </div>
+            </div>
+            <div class="comment reply">
+              <img class="avatar avatar-32" src="assets/kiprensky.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Александр Пушкин</a> Пётр Андреевич, это лучшая часть романа.</div>
+                <div class="comment-meta">2 фев в 19:05 · Автор</div>
+              </div>
+            </div>
+            <div class="comment">
+              <img class="avatar avatar-32" src="assets/goncharova.jpg" alt="">
+              <div class="comment-main">
+                <div class="comment-text"><a class="comment-author" href="#">Наталья Гончарова</a> Татьяна — лучшее, что ты написал.</div>
+                <div class="comment-meta">2 фев в 19:20</div>
+              </div>
+            </div>
+          </div>
+          <form class="comment-form">
+            <span class="avatar avatar-32 avatar-you">Вы</span>
+            <input type="text" placeholder="Написать комментарий…" aria-label="Написать комментарий">
+            <button class="send-comment" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+          </form>
+        </div>
+      </article>
+<article class="post" data-type="poem life" data-post="monument">
+        <header class="post-head">
+          <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+          <div class="post-author-block">
+            <div class="post-author">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+            <div class="post-time">10 февраля в 18:45 <svg class="icon mini"><use href="#i-globe"/></svg></div>
+          </div>
+          <button class="post-menu" data-toast="Это последняя запись. Дальше — только стихи." aria-label="Меню записи"><svg class="icon"><use href="#i-more"/></svg></button>
+        </header>
+        <div class="post-body">
+          <div class="post-text">«Я памятник себе воздвиг нерукотворный…» 1836. Пусть эта запись останется последней — остальное скажут стихи.
+
+<div class="poem">Я памятник себе воздвиг нерукотворный,
+К нему не зарастёт народная тропа,
+Вознёсся выше он главою непокорной
+Александрийского столпа.
+
+Нет, весь я не умру — душа в заветной лире
+Мой прах переживёт и тленья убежит —
+И славен буду я, доколь в подлунном мире
+Жив будет хоть один пиит.
+
+Слух обо мне пройдёт по всей Руси великой,
+И назовёт меня всяк сущий в ней язык,
+И гордый внук славян, и финн, и ныне дикой
+Тунгус, и друг степей калмык.
+
+И долго буду тем любезен я народу,
+Что чувства добрые я лирой пробуждал,
+Что в мой жестокий век восславил я Свободу
+И милость к падшим призывал.
+
+Веленью божию, о муза, будь послушна,
+Обиды не страшась, не требуя венца;
+Хвалу и клевету приемли равнодушно
+И не оспоривай глупца.</div>
+
+Спасибо, что читаете.</div>
+        </div>
+        <div class="post-actions">
+          <button class="action like-btn" data-id="monument" data-count="187456" aria-label="Нравится"><svg class="icon"><use href="#i-heart"/></svg><span class="count">187K</span></button>
+          <button class="action comment-btn disabled" aria-label="Комментарии отключены"><svg class="icon"><use href="#i-comment"/></svg><span class="count">—</span></button>
+          <button class="action share-btn" aria-label="Поделиться"><svg class="icon"><use href="#i-share"/></svg></button>
+          <span class="views"><svg class="icon mini"><use href="#i-eye"/></svg> 4,8M</span>
+        </div>
+        <div class="comments comments-closed">
+          <svg class="icon"><use href="#i-lock"/></svg> Комментарии к этой записи отключены
+        </div>
+      </article>
+
+      <div class="wall-more">
+        <button class="btn btn-ghost" id="morePosts">Показать ещё записи</button>
+      </div>
+    </section>
+    <footer class="page-footer">
+      <p><b>Демонстрационная страница.</b> Учебный проект, стилизация под социальную сеть. Не является настоящим профилем ВКонтакте и не связан с VK.</p>
+      <p>Стихи и биографические факты — общественное достояние. Портреты и фотографии — Wikimedia Commons: <a href="credits.html">источники и лицензии</a>. Сделано с любовью к русской литературе.</p>
+    </footer>
+
+  </main>
+
+  <aside class="right-col">
+<section class="side-card" id="photos-card">
+      <div class="side-head">
+        <h3>Фотографии <span class="side-count">9</span></h3>
+        <button class="side-link" data-gallery="first">Все</button>
+      </div>
+      <div class="photo-grid">
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/kiprensky.jpg" data-full="assets/kiprensky.jpg" data-caption="О. Кипренский. Портрет А. С. Пушкина, 1827" alt="Портрет Пушкина" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/lyceum.jpg" data-full="assets/lyceum.jpg" data-caption="Императорский Царскосельский лицей. Здесь я учился в 1811–1817 годах" alt="Царскосельский лицей" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/lyceum-room.jpg" data-full="assets/lyceum-room.jpg" data-caption="Моя лицейская комната № 14" alt="Комната Пушкина в лицее" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/mikhailovskoye.jpg" data-full="assets/mikhailovskoye.jpg" data-caption="Михайловское. Родовое имение, ссылка 1824–1826" alt="Михайловское" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/cabinet.jpg" data-full="assets/cabinet.jpg" data-caption="Кабинет в Михайловском. Здесь написаны лучшие осенние вещи" alt="Кабинет Пушкина" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/goncharova.jpg" data-full="assets/goncharova.jpg" data-caption="Наталья Николаевна Гончарова. Портрет К. Брюллова, 1831" alt="Наталья Гончарова" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/arina.jpg" data-full="assets/arina.jpg" data-caption="Арина Родионовна. Няня, первый мой университет" alt="Арина Родионовна" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/onegin.jpg" data-full="assets/onegin.jpg" data-caption="«Евгений Онегин». Первое издание, 1833" alt="Первое издание Евгения Онегина" loading="lazy"></button>
+        <button class="photo-thumb" aria-label="Открыть фотографию"><img class="js-photo" src="assets/duel.jpg" data-full="assets/duel.jpg" data-caption="Дуэль на Чёрной речке. 27 января 1837 года" alt="Дуэль Пушкина" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="side-card" id="friends-card">
+      <div class="side-head">
+        <h3>Друзья <span class="side-count">8</span></h3>
+        <button class="side-link" data-toast="Все 8 друзей — в списке. Остальные — приятели.">Все</button>
+      </div>
+      <div class="friend-grid">
+        <button class="friend" title="Наталья Гончарова" data-toast="Наталья Николаевна. Жена. Самый строгий критик."><img class="friend-avatar" src="assets/goncharova.jpg" alt=""><span>Наталья</span></button>
+        <button class="friend" title="Арина Родионовна" data-toast="Арина Родионовна. Няня. Первый мой университет."><img class="friend-avatar" src="assets/arina.jpg" alt=""><span>Арина</span></button>
+        <button class="friend" title="Василий Жуковский" data-toast="Василий Андреевич. Поэт и старший друг. Иногда — строгий."><span class="friend-avatar initial" style="background:#6c5ce7">ВЖ</span><span>Василий</span></button>
+        <button class="friend" title="Пётр Вяземский" data-toast="Пётр Андреевич. Поэт, критик, лучший собеседник."><span class="friend-avatar initial" style="background:#2f8f8a">ПВ</span><span>Пётр</span></button>
+        <button class="friend" title="Антон Дельвиг" data-toast="Антон Антонович. Лицейский брат. Первым заметил мои стихи."><span class="friend-avatar initial" style="background:#c47a2c">АД</span><span>Антон</span></button>
+        <button class="friend" title="Иван Пущин" data-toast="Иван Иванович. Первый друг, первый визит в Михайловское."><span class="friend-avatar initial" style="background:#3f6cc4">ИП</span><span>Иван</span></button>
+        <button class="friend" title="Вильгельм Кюхельбекер" data-toast="Вильгельм Карлович. Лицейский брат, поэт и вечный спорщик."><span class="friend-avatar initial" style="background:#b0567f">ВК</span><span>Вильгельм</span></button>
+        <button class="friend" title="Николай Гоголь" data-toast="Николай Васильевич. Я подарил ему сюжет «Ревизора». Не жалею."><span class="friend-avatar initial" style="background:#3d7a4a">НГ</span><span>Николай</span></button>
+      </div>
+    </section>
+
+    <section class="side-card">
+      <div class="side-head">
+        <h3>Интересные страницы</h3>
+        <button class="side-link" data-toast="Остальные сообщества — в архиве XIX века.">Все</button>
+      </div>
+      <div class="community-list">
+        <button class="community" data-toast="Царскосельский лицей. 1 200 подписчиков. Все — бывшие лицеисты.">
+          <span class="community-icon" style="background:linear-gradient(135deg,#2f6fed,#6f9bff)"><svg class="icon"><use href="#i-cap"/></svg></span>
+          <span class="community-text"><b>Царскосельский лицей</b><small>1,2 тыс. подписчиков</small></span>
+        </button>
+        <button class="community" data-toast="«Современник». Журнал, который я основал в 1836 году.">
+          <span class="community-icon" style="background:linear-gradient(135deg,#8a5a2b,#c79a5b)"><svg class="icon"><use href="#i-book"/></svg></span>
+          <span class="community-text"><b>Современник</b><small>4,7 тыс. подписчиков</small></span>
+        </button>
+        <button class="community" data-toast="Болдинская осень. Самое продуктивное время года.">
+          <span class="community-icon" style="background:linear-gradient(135deg,#b3541e,#e08b3f)"><svg class="icon"><use href="#i-sun"/></svg></span>
+          <span class="community-text"><b>Болдинская осень</b><small>333 подписчика</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="side-card birthday-card">
+      <span class="birthday-icon"><svg class="icon"><use href="#i-cake"/></svg></span>
+      <div class="birthday-text">
+        <b>6 июня</b>
+        <span>227 лет со дня рождения</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="congratsBtn">Поздравить</button>
+    </section>
+  </aside>
+</div>
+
+
+<div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Предыдущая фотография"><svg class="icon"><use href="#i-left"/></svg></button>
+  <figure class="lb-figure">
+    <img id="lbImage" src="" alt="">
+    <figcaption class="lb-caption"><span id="lbCaption"></span><span class="lb-counter" id="lbCounter"></span></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Следующая фотография"><svg class="icon"><use href="#i-right"/></svg></button>
+</div>
+
+<div class="overlay chat-overlay" id="chatOverlay" role="dialog" aria-modal="true" aria-label="Переписка с Александром Пушкиным" aria-hidden="true">
+  <div class="chat">
+    <header class="chat-head">
+      <img class="avatar avatar-40" src="assets/kiprensky.jpg" alt="">
+      <div class="chat-head-text">
+        <div class="chat-name">Александр Пушкин <svg class="verified"><use href="#i-verified"/></svg></div>
+        <div class="chat-status"><span class="online-dot"></span> был в сети 2 века назад</div>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Закрыть переписку"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-day">Сегодня</div>
+      <div class="bubble">Здравствуйте. Вы попали на страницу поэта, которого нет в сети уже почти два века. Но это не точно.</div>
+      <div class="bubble">О чём поговорим? Могу про осень, про лицей — или про то, как не надо ссориться с Дантесом.</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="Написать сообщение…" autocomplete="off" aria-label="Сообщение">
+      <button class="chat-send" type="submit" aria-label="Отправить"><svg class="icon"><use href="#i-send"/></svg></button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
